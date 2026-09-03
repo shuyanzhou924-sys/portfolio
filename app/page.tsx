@@ -38,6 +38,53 @@ const facts = [
   ["能力范围", "视觉系统 / 品牌内容 / 项目执行"],
 ];
 
+const practiceWorks = [
+  {
+    no: "01",
+    title: "个人说明书网站",
+    type: "WEB / SELF KNOWLEDGE",
+    background: "把抽象的自我介绍改造成团队真正能使用的协作说明书。",
+    role: "内容架构、视觉方向、交互判断与最终验收",
+    ai: "用 Codex 将自然语言需求转成页面结构、交互组件与可部署网站，并持续迭代。",
+    judgment: "删掉空泛性格标签，保留协作偏好、支持条件、反馈方式和团队价值。",
+    result: "完成可交互个人网站，并同步部署至 GitHub、Sites 与 Vercel。",
+    redo: "更早建立内容清单与验收标准，减少后期反复补板块。",
+  },
+  {
+    no: "02",
+    title: "校园招新视觉物料",
+    type: "VISUAL / RECRUITMENT",
+    background: "为北辰青年招新建立统一、可延展的像素视觉表达。",
+    role: "封面体系、五组人物页面、正文母版与动效设计",
+    ai: "辅助拆解风格、生成实现方案、整理素材结构并完成网页动效。",
+    judgment: "统一像素语言与信息层级，同时让不同组别保留辨识度。",
+    result: "交付开屏、组别封面、正文模板及可继续整合的网页版本。",
+    redo: "先锁定母版网格与组件规范，再展开多人并行制作。",
+  },
+  {
+    no: "03",
+    title: "岗位分析与准备清单",
+    type: "RESEARCH / WORKFLOW",
+    background: "将岗位要求、候选人信息与面试准备从散乱材料整理为可执行文档。",
+    role: "信息归纳、岗位拆解、问题设计与文档完善",
+    ai: "协助归类材料、提炼能力维度、生成初版问题，并检查遗漏。",
+    judgment: "根据真实岗位和团队需求删改 AI 输出，不照搬通用模板。",
+    result: "形成岗位分析、面试准备、协作分工与复盘记录的完整清单。",
+    redo: "增加统一评分锚点，让不同面试官的判断更容易对齐。",
+  },
+  {
+    no: "04",
+    title: "副面试官实践",
+    type: "INTERVIEW / EVALUATION",
+    background: "以副面试官身份负责协作与责任感维度，参与真实候选人评估。",
+    role: "会前对齐、现场追问、过程记录与评价整理",
+    ai: "用于准备追问题库、整理访谈原文与辅助结构化复盘。",
+    judgment: "追问依据来自候选人的具体回答；最终评价由我结合现场信息完成。",
+    result: "完成面试执行及两份过程与评价文档，理解了评估者视角。",
+    redo: "减少预设题量，把更多精力留给现场追问和证据记录。",
+  },
+];
+
 export default function Home() {
   return (
     <main>
@@ -49,7 +96,7 @@ export default function Home() {
         <div className="nav-links">
           <a href="#about">ABOUT</a>
           <a href="#manual">PROCESS</a>
-          <a href="#work">WORK</a>
+          <a href="#review">REVIEW</a>
         </div>
         <a className="availability" href="#contact">
           <i /> AVAILABLE FOR WORK
@@ -74,7 +121,7 @@ export default function Home() {
           <div className="hero-ghost" aria-hidden="true">PORTFOLIO</div>
 
           <div className="hero-statement">
-            <span className="statement-en">GALI / SELECTED WORKS / 2024—2026</span>
+            <span className="statement-en">GALI / PERSONAL MANUAL / 2026</span>
             <h1 aria-label="portfolio">
               <span className="screen-line" data-text="port">port</span>
               <span className="screen-line" data-text="folio">folio</span>
@@ -83,8 +130,8 @@ export default function Home() {
           </div>
 
           <div className="hero-index" aria-hidden="true">
-            <b>04</b>
-            <span>ARCHIVE<br />SERIES<br />INDEX</span>
+            <b>03</b>
+            <span>PERSONAL<br />SYSTEM<br />REVIEW</span>
           </div>
 
           <div className="composition-sheet">
@@ -107,8 +154,8 @@ export default function Home() {
             <small>BASED IN JIANGSU<br />AVAILABLE IN SHANGHAI</small>
           </div>
 
-          <a className="hero-enter" href="#work" aria-label="查看作品">
-            VIEW SELECTED WORK <b>↘</b>
+          <a className="hero-enter" href="#review" aria-label="查看三周结营复盘">
+            VIEW THREE-WEEK REVIEW <b>↘</b>
           </a>
         </div>
 
@@ -370,11 +417,118 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="work" id="work">
+      <section className="growth-review" id="review">
+        <div className="shell growth-inner">
+          <header className="system-section-head growth-head">
+            <div><p className="section-label">03 / THREE-WEEK REVIEW</p><span>REAL TASKS / REAL CHANGES</span></div>
+            <h2>三周不是“学会使用 AI”，<br /><span>而是开始学会对结果负责。</span></h2>
+          </header>
+
+          <div className="change-statement">
+            <span>BEFORE / AFTER</span>
+            <div><b>从等待明确指令</b><i>→</i><strong>到主动定义问题、拆解任务并验证结果</strong></div>
+            <p>四周前，我更容易把 AI 当作快速生成答案的工具；现在我会先判断任务目标、信息边界和验收标准，再让 AI 参与检索、整理、生成与执行。变化不在于“做得更快”，而在于我开始知道哪些环节可以交给 AI，哪些判断必须由自己完成。</p>
+          </div>
+
+          <div className="practice-grid">
+            {practiceWorks.map((item) => (
+              <details className="practice-card" key={item.no} open={item.no === "01"}>
+                <summary><span>{item.no}</span><div><small>{item.type}</small><h3>{item.title}</h3></div><b>＋</b></summary>
+                <div className="practice-body">
+                  <dl>
+                    <div><dt>任务是什么</dt><dd>{item.background}</dd></div>
+                    <div><dt>我负责什么</dt><dd>{item.role}</dd></div>
+                    <div><dt>AI 如何参与</dt><dd>{item.ai}</dd></div>
+                    <div><dt>我的判断</dt><dd>{item.judgment}</dd></div>
+                    <div><dt>最终结果</dt><dd>{item.result}</dd></div>
+                    <div><dt>如果重做</dt><dd>{item.redo}</dd></div>
+                  </dl>
+                  {item.no === "01" && (
+                    <div className="evidence-block">
+                      <div className="evidence-head"><span>OUTPUT / 成果证据</span><b>01 FILE</b></div>
+                      <a className="evidence-feature site-evidence" href="#top">
+                        <div><span>LIVE WEBSITE</span><strong>GALI PERSONAL MANUAL</strong><small>个人说明书、协作偏好、支持系统、反馈系统与团队系统</small></div><b>回到网站首页 ↑</b>
+                      </a>
+                    </div>
+                  )}
+                  {item.no === "02" && (
+                    <div className="evidence-block">
+                      <div className="evidence-head"><span>OUTPUT / 成果证据</span><b>02 FILES</b></div>
+                      <div className="evidence-gallery single">
+                        <a className="evidence-feature prototype-evidence" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/prototypes/snail-tree-interaction.html" target="_blank" rel="noreferrer">
+                          <div><span>INTERACTIVE HTML</span><strong>树屋 × 蜗牛交互原型</strong><small>开屏动效、树屋入口、蜗牛行走与根部交互的可运行版本</small></div><b>打开原型 ↗</b>
+                        </a>
+                      </div>
+                      <a className="evidence-image document-cover" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/docs/campus-research-review.docx"><img src="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/campus-research-cover.jpg" alt="校园业务语料分析与个人复盘文档封面" /><span>研究文档封面 / 点击下载 ↗</span></a>
+                      <a className="file-download" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/docs/campus-research-review.docx"><span>DOCX</span><div><b>校园业务语料分析与个人复盘</b><small>事实分级、真实任务、内容边界及个人贡献</small></div><i>下载 ↓</i></a>
+                    </div>
+                  )}
+                  {item.no === "03" && (
+                    <div className="evidence-block">
+                      <div className="evidence-head"><span>OUTPUT / 成果证据</span><b>01 DOC + 01 IMAGE</b></div>
+                      <a className="evidence-image document-cover" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/docs/job-analysis-checklist.docx"><img src="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/job-analysis-cover.jpg" alt="游戏视觉设计师岗位分析与准备清单封面" /><span>岗位分析文档封面 / 点击下载 ↗</span></a>
+                      <a className="file-download" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/docs/job-analysis-checklist.docx"><span>DOCX</span><div><b>游戏视觉设计师岗位分析与准备清单</b><small>岗位拆解、证据矩阵、作品集排序、面试题与 AI Skill</small></div><i>下载 ↓</i></a>
+                    </div>
+                  )}
+                  {item.no === "04" && (
+                    <div className="evidence-block">
+                      <div className="evidence-head"><span>OUTPUT / 成果证据</span><b>03 IMAGES + 02 DOCS</b></div>
+                      <div className="evidence-gallery">
+                        <a className="evidence-image" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/interviewer-guide-cover.jpg" target="_blank" rel="noreferrer"><img src="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/interviewer-guide-cover.jpg" alt="副面试官准备与提问手册封面" /><span>提问手册</span></a>
+                        <a className="evidence-image" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/interview-flow.png" target="_blank" rel="noreferrer"><img src="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/interview-flow.png" alt="副面试官面试流程截图" /><span>面试流程</span></a>
+                        <a className="evidence-image" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/interview-technique.png" target="_blank" rel="noreferrer"><img src="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/interview-technique.png" alt="副面试官追问技巧截图" /><span>追问技巧</span></a>
+                        <a className="evidence-image" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/interview-review.png" target="_blank" rel="noreferrer"><img src="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/images/interview-review.png" alt="面试复盘问题截图" /><span>面试复盘</span></a>
+                      </div>
+                      <div className="evidence-files">
+                        <a className="file-download" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/docs/deputy-interviewer-guide.docx"><span>DOCX</span><div><b>副面试官准备与提问手册</b><small>协作与责任感维度</small></div><i>下载 ↓</i></a>
+                        <a className="file-download" href="https://kaoru-manual.shuyanzhou924.chatgpt.site/review/docs/interviewer-role-plan.docx"><span>DOCX</span><div><b>面试官任务分工方案</b><small>角色边界与现场协作</small></div><i>下载 ↓</i></a>
+                      </div>
+                      <p className="privacy-note">完整面试原文含候选人个人信息，仅保留在内部材料中；公开页面展示的是不含个人身份信息的流程与复盘证据。</p>
+                    </div>
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <div className="reflection-grid">
+            <article className="breakthrough-panel">
+              <header><span>KEY BREAKTHROUGHS</span><b>02</b></header>
+              <ol>
+                <li><b>01</b><div><h3>从“让 AI 做”到“管理 AI 的工作”</h3><p>我开始用目标、限制、参考和验收标准描述任务，并通过多轮验证修正结果。AI 不再替我做决定，而是放大我的判断与执行能力。</p></div></li>
+                <li><b>02</b><div><h3>从单点设计到完整任务推进</h3><p>我不只关注画面，也开始处理版本整合、协作分工、部署、面试记录和成果说明，理解一项工作如何从需求走到交付。</p></div></li>
+              </ol>
+            </article>
+            <article className="boundary-panel">
+              <header><span>JUDGMENT & LIMITS</span><b>SELF CHECK</b></header>
+              <div className="boundary-row"><b>可以交给 AI</b><p>信息整理、方案发散、初稿生成、代码实现、格式检查与重复性操作。</p></div>
+              <div className="boundary-row"><b>必须自己判断</b><p>任务是否值得做、信息是否真实、表达是否合适、视觉是否成立，以及最终结果是否能被真实使用。</p></div>
+              <div className="boundary-row alert"><b>目前不足</b><p>前期定义问题还不够稳定；有时边做边补标准，导致返工。对于 AI 输出的事实核验和版本管理，也需要形成更固定的流程。</p></div>
+            </article>
+          </div>
+
+          <div className="skill-track">
+            <div className="skill-track-copy"><span>AI SKILL / GROWTH TRACK</span><h3>我正在形成的，不是一串工具名，<br />而是一条可重复的解决路径。</h3></div>
+            <ol><li><b>01</b><span>定义问题</span><small>DEFINE</small></li><li><b>02</b><span>组织信息</span><small>STRUCTURE</small></li><li><b>03</b><span>协同生成</span><small>CO-CREATE</small></li><li><b>04</b><span>验证修正</span><small>VERIFY</small></li><li><b>05</b><span>交付复盘</span><small>DELIVER</small></li></ol>
+          </div>
+
+          <div className="next-thirty">
+            <div><span>NEXT 30 DAYS</span><h3>把“会做”变成稳定、可复用的能力。</h3></div>
+            <ol>
+              <li><b>01</b><p>完成一份可复用的视觉项目 AI 工作流，明确输入、检查点与交付规范。</p></li>
+              <li><b>02</b><p>继续优化一个真实作品，并完整记录任务背景、判断过程与迭代证据。</p></li>
+              <li><b>03</b><p>把信息整理与网页实现能力用于求职材料，更新简历和线上作品集。</p></li>
+              <li><b>04</b><p>每周复盘一次 AI 输出错误，建立个人核验清单与知识库。</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {false && (<section className="work" id="work">
         <div className="shell work-inner">
           <header className="section-head">
             <div>
-              <p className="section-label">03 / SELECTED WORK</p>
+              <p className="section-label">04 / SELECTED WORK</p>
               <h2>PROJECT<br /><span>INDEX.</span></h2>
             </div>
             <div className="work-intro">
@@ -542,7 +696,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </section>)}
 
       <section className="contact" id="contact">
         <div className="shell contact-inner">
